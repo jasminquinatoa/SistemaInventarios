@@ -1,0 +1,64 @@
+# Se importa la clase Producto para trabajar con objetos de tipo Producto
+from modelos.producto import Producto
+
+# Clase Inventario
+# Esta clase se encarga de gestionar los productos del inventario
+class Inventario:
+    def __init__(self):
+        # Lista donde se guardan los productos
+        self.productos = []
+
+    def añadir_producto(self, producto):
+        # Método para añadir un nuevo producto al inventario
+        # Se valida que el ID no esté repetido
+        for p in self.productos:
+            if p.get_id() == producto.get_id():
+                print("Error: ya existe un producto con ese ID.")
+                return False
+
+        # Si el ID no está repetido, se agrega el producto
+        self.productos.append(producto)
+        print("Producto añadido correctamente.")
+        return True
+
+    def eliminar_producto(self, id_producto):
+        # Método para eliminar un producto usando su ID
+        for p in self.productos:
+            if p.get_id() == id_producto:
+                self.productos.remove(p)
+                print("Producto eliminado correctamente.")
+                return True
+
+        print("Producto no encontrado.")
+        return False
+
+    def actualizar_producto(self, id_producto, cantidad=None, precio=None):
+        # Método para actualizar la cantidad o el precio de un producto
+        for p in self.productos:
+            if p.get_id() == id_producto:
+                if cantidad is not None:
+                    p.set_cantidad(cantidad)
+                if precio is not None:
+                    p.set_precio(precio)
+                print("Producto actualizado correctamente.")
+                return True
+
+        print("Producto no encontrado.")
+        return False
+
+    def buscar_producto(self, nombre):
+        # Método para buscar productos por nombre
+        # Permite coincidencias parciales y no distingue mayúsculas
+        resultados = []
+        for p in self.productos:
+            if nombre.lower() in p.get_nombre().lower():
+                resultados.append(p)
+        return resultados
+
+    def listar_productos(self):
+        # Método para mostrar todos los productos del inventario
+        if not self.productos:
+            print("El inventario está vacío.")
+        else:
+            for p in self.productos:
+                print(p)
