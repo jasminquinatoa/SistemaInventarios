@@ -9,6 +9,44 @@ class Inventario:
         self.productos = []       # Lista de productos
         self.archivo = archivo    # Archivo donde se guarda el inventario
         self.cargar_desde_archivo()  # Cargar productos desde archivo al iniciar):
+        
+     # Método para guardar productos en el archivo
+    def guardar_en_archivo(self):
+        try:
+            with open(self.archivo, "w", encoding="utf-8") as f:
+                for p in self.productos:
+                    f.write(f"{p.get_id()},{p.get_nombre()},{p.get_cantidad()},{p.get_precio()}\n")
+            print("Inventario guardado correctamente en el archivo.")
+        except PermissionError:
+            print("Error: No tienes permisos para guardar el archivo.")
+        except Exception as e:
+            print(f"Error al guardar el inventario: {e}")
+
+    # Método para cargar productos desde el archivo
+    def cargar_desde_archivo(self):
+        if not os.path.exists(self.archivo):
+            open(self.archivo, "w", encoding="utf-8").close()
+            return
+        try:
+            with open(self.archivo, "r", encoding="utf-8") as f:
+                for linea in f:
+                    try:
+                        id_producto, nombre, cantidad, precio = linea.strip().split(",")
+                        producto = Producto(id_producto, nombre, int(cantidad), float(precio))
+                        self.productos.append(producto)
+                    except ValueError:
+                        print(f"Línea inválida ignorada: {linea.strip()}")
+        except PermissionError:
+            print("Error: No tienes permisos para leer el archivo.")
+        except Exception as e:
+            print(f"Error al cargar el inventario: {e}")
+
+
+
+
+        
+
+        
         # Lista donde se guardan los productos
         self.productos = []
 
