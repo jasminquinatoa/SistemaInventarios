@@ -36,6 +36,7 @@ class Inventario:
                         self.productos.append(producto)
                     except ValueError:
                         print(f"Línea inválida ignorada: {linea.strip()}")
+            print("Productos cargados:", len(self.productos))
         except PermissionError:
             print("Error: No tienes permisos para leer el archivo.")
         except Exception as e:
@@ -47,29 +48,45 @@ class Inventario:
         
 
         
-        # Lista donde se guardan los productos
-        self.productos = []
+        
 
     def añadir_producto(self, producto):
         # Método para añadir un nuevo producto al inventario
         # Se valida que el ID no esté repetido
         for p in self.productos:
             if p.get_id() == producto.get_id():
-                print("Error: ya existe un producto con ese ID.")
+                
+
+        
+
+                for p in self.productos:
+                 if p.get_id() == producto.get_id():
+                  print("Error: ya existe un producto con ese ID.")
                 return False
 
-        # Si el ID no está repetido, se agrega el producto
         self.productos.append(producto)
+        self.guardar_en_archivo()
         print("Producto añadido correctamente.")
         return True
+
+
+ 
+
+
+    
+    
 
     def eliminar_producto(self, id_producto):
         # Método para eliminar un producto usando su ID
         for p in self.productos:
-            if p.get_id() == id_producto:
-                self.productos.remove(p)
-                print("Producto eliminado correctamente.")
-                return True
+         if p.get_id() == id_producto:
+            self.productos.remove(p)
+
+            #  Guardar cambios en el archivo
+            self.guardar_en_archivo()
+
+            print("Producto eliminado correctamente.")
+            return True
 
         print("Producto no encontrado.")
         return False
@@ -82,6 +99,7 @@ class Inventario:
                     p.set_cantidad(cantidad)
                 if precio is not None:
                     p.set_precio(precio)
+                self.guardar_en_archivo()
                 print("Producto actualizado correctamente.")
                 return True
 
