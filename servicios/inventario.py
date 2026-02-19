@@ -1,10 +1,14 @@
 # Se importa la clase Producto para trabajar con objetos de tipo Producto
+import os
 from modelos.producto import Producto
 
 # Clase Inventario
 # Esta clase se encarga de gestionar los productos del inventario
 class Inventario:
-    def __init__(self):
+    def __init__(self, archivo="inventario.txt"):
+        self.productos = []       # Lista de productos
+        self.archivo = archivo    # Archivo donde se guarda el inventario
+        self.cargar_desde_archivo()  # Cargar productos desde archivo al iniciar):
         # Lista donde se guardan los productos
         self.productos = []
 
